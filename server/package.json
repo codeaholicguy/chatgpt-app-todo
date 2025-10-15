@@ -14,6 +14,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.19.1",
     "body-parser": "^2.2.0",
+    "chatgpt-app-kit": "^0.1.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "zod": "^3.25.76"

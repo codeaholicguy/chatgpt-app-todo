@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useOpenAiGlobal } from "./useOpenAiGlobal";
+import { useToolOutput, useSendFollowUpMessage } from "chatgpt-app-kit";
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
   const [text, setText] = useState("");
-  const toolOutput = window.openai ? useOpenAiGlobal("toolOutput") : null;
+  const toolOutput = useToolOutput();
+  const sendFollowUpMessage = useSendFollowUpMessage();
 
   const fetchTasks = async () => {
     const res = await fetch("http://localhost:3000/tasks");
@@ -21,6 +22,10 @@ export default function App() {
 
     await fetchTasks();
     setText("");
+
+    sendFollowUpMessage({
+      prompt: "Task created, no need to do anything else.",
+    });
   };
 
   const completeTask = async (id) => {

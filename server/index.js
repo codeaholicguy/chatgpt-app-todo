@@ -5,6 +5,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { z } from 'zod';
 import fs from 'fs';
 import path from 'path';
+import { createWidgetMeta } from 'chatgpt-app-kit/server';
 
 const createMcpServer = () => {
   const server = new McpServer({
@@ -23,12 +24,14 @@ const createMcpServer = () => {
       text: z.string(),
       completed: z.boolean(),
     },
-    _meta: {
-      "openai/outputTemplate": "ui://widget/chatgpt-app-todo.html",
-      "openai/toolInvocation/invoking": "Creating task...",
-      "openai/toolInvocation/invoked": "Task created",
-      "openai/widgetAccessible": true
-    },
+    _meta:
+      createWidgetMeta("ui://widget/chatgpt-app-todo.html", {
+        widgetAccessible: true,
+        toolInvocation: {
+          invoking: "Creating task...",
+          invoked: "Task created",
+        },
+      }),
   }, ({ text }) => {
     const newTask = { id: Date.now(), text, completed: false };
     tasks.push(newTask);
@@ -50,12 +53,13 @@ const createMcpServer = () => {
         completed: z.boolean(),
       })),
     },
-    _meta: {
-      "openai/outputTemplate": "ui://widget/chatgpt-app-todo.html",
-      "openai/toolInvocation/invoking": "Getting tasks...",
-      "openai/toolInvocation/invoked": "Tasks sent",
-      "openai/widgetAccessible": true
-    }
+    _meta: createWidgetMeta("ui://widget/chatgpt-app-todo.html", {
+      widgetAccessible: true,
+      toolInvocation: {
+        invoking: "Getting tasks...",
+        invoked: "Tasks sent",
+      },
+    }),
   }, () => {
     if (tasks.length === 0) {
       return {
@@ -85,12 +89,14 @@ const createMcpServer = () => {
       text: z.string(),
       completed: z.boolean(),
     },
-    _meta: {
-      "openai/outputTemplate": "ui://widget/chatgpt-app-todo.html",
-      "openai/toolInvocation/invoking": "Completing task...",
-      "openai/toolInvocation/invoked": "Task completed",
-      "openai/widgetAccessible": true
-    },
+    _meta:
+      createWidgetMeta("ui://widget/chatgpt-app-todo.html", {
+        widgetAccessible: true,
+        toolInvocation: {
+          invoking: "Completing task...",
+          invoked: "Task completed",
+        },
+      }),
   }, ({ id }) => {
     const task = tasks.find(t => t.id === id);
     if (task) task.completed = true;
